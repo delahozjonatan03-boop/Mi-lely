@@ -18,7 +18,7 @@
             height: 100%;
             overflow: hidden;
             background-color: #050409;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         #canvas-container {
@@ -124,30 +124,6 @@
             const estrellasParticulas = new THREE.Points(estrellasGeometry, estrellasMaterial);
             scene.add(estrellasParticulas);
 
-            // Render del nombre central
-            const canvasNombre = document.createElement('canvas');
-            const ctxNombre = canvasNombre.getContext('2d');
-            canvasNombre.width = 1024; 
-            canvasNombre.height = 256;
-            
-            ctxNombre.font = '900 80px -apple-system, BlinkMacSystemFont, sans-serif';
-            ctxNombre.fillStyle = '#ffffff';
-            ctxNombre.textAlign = 'center';
-            ctxNombre.shadowColor = '#ff4757';
-            ctxNombre.shadowBlur = 30;
-            ctxNombre.strokeStyle = '#ff4757';
-            ctxNombre.lineWidth = 5;
-            
-            ctxNombre.strokeText(nombrePlaneta, 512, 140);
-            ctxNombre.fillText(nombrePlaneta, 512, 140);
-
-            const textureNombre = new THREE.CanvasTexture(canvasNombre);
-            const materialNombre = new THREE.SpriteMaterial({ map: textureNombre, transparent: true });
-            nombreSprite = new THREE.Sprite(materialNombre);
-            nombreSprite.scale.set(130, 32, 1); 
-            nombreSprite.position.set(0, 0, 0); 
-            scene.add(nombreSprite);
-
             // Nube de palabras flotantes
             nubePalabrasGroup = new THREE.Group();
             scene.add(nubePalabrasGroup);
@@ -158,7 +134,7 @@
                 canvasWord.width = 512;
                 canvasWord.height = 128;
                 
-                ctxWord.font = 'Bold 44px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctxWord.font = 'bold 40px Arial';
                 ctxWord.fillStyle = '#ffffff';
                 ctxWord.textAlign = 'center';
                 ctxWord.shadowColor = '#ff4757';
@@ -180,6 +156,32 @@
                 spriteWord.scale.set(55, 14, 1);
                 nubePalabrasGroup.add(spriteWord);
             });
+
+            // PARCHE: Render del nombre central con retraso seguro para asegurar fuentes cargadas
+            setTimeout(() => {
+                const canvasNombre = document.createElement('canvas');
+                const ctxNombre = canvasNombre.getContext('2d');
+                canvasNombre.width = 1024; 
+                canvasNombre.height = 256;
+                
+                ctxNombre.font = '900 85px Arial';
+                ctxNombre.fillStyle = '#ffffff';
+                ctxNombre.textAlign = 'center';
+                ctxNombre.shadowColor = '#ff4757';
+                ctxNombre.shadowBlur = 35;
+                ctxNombre.strokeStyle = '#ff4757';
+                ctxNombre.lineWidth = 6;
+                
+                ctxNombre.strokeText(nombrePlaneta, 512, 140);
+                ctxNombre.fillText(nombrePlaneta, 512, 140);
+
+                const textureNombre = new THREE.CanvasTexture(canvasNombre);
+                const materialNombre = new THREE.SpriteMaterial({ map: textureNombre, transparent: true });
+                nombreSprite = new THREE.Sprite(materialNombre);
+                nombreSprite.scale.set(130, 32, 1); 
+                nombreSprite.position.set(0, 0, 0); 
+                scene.add(nombreSprite);
+            }, 500);
 
             renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
