@@ -21,7 +21,6 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        /* Lienzo de la experiencia */
         #canvas-container {
             width: 100%;
             height: 100%;
@@ -37,7 +36,6 @@
             cursor: grabbing;
         }
 
-        /* Instrucción en la parte inferior */
         .instruction {
             position: absolute;
             bottom: 30px;
@@ -57,7 +55,7 @@
             0%, 100% { opacity: 0.5; }
             50% { opacity: 1; }
         }
-    </script>
+    </style>
 </head>
 <body>
 
@@ -67,10 +65,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
-        // Nombre central integrado
         const nombrePlaneta = "ALEXIMAR";
 
-        // Banco masivo de palabras lindas
         const palabrasBase = [
             "Hermosa", "Mi felicidad", "Mi musa", "Te amo", "Princesa", 
             "Mi vida", "Perfecta", "Única", "Inteligente", "Mi luz", 
@@ -84,9 +80,8 @@
             "Mi refugio", "Extraordinaria", "Preciosa mía", "Sensacional"
         ];
 
-        // Multiplicamos masivamente las palabras
         const palabras = [];
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 4; i++) {
             palabras.push(...palabrasBase);
         }
 
@@ -105,14 +100,13 @@
 
         function init() {
             scene = new THREE.Scene();
-            // Nebulosa de fondo con color nativo oscuro y profundo
             scene.background = new THREE.Color('#06040a'); 
 
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1100);
 
-            // GENERADOR NATIVO DE ESTRELLAS (Blindado contra bloqueos de internet)
+            // Estrellas fijas nativas
             const estrellasGeometry = new THREE.BufferGeometry();
-            const estrellasCount = 1500;
+            const estrellasCount = 1000;
             const estrellasPos = new Float32Array(estrellasCount * 3);
 
             for(let i = 0; i < estrellasCount * 3; i++) {
@@ -130,7 +124,7 @@
             const estrellasParticulas = new THREE.Points(estrellasGeometry, estrellasMaterial);
             scene.add(estrellasParticulas);
 
-            // CREACIÓN DEL NOMBRE "ALEXIMAR" EN EL CENTRO
+            // Render del nombre central
             const canvasNombre = document.createElement('canvas');
             const ctxNombre = canvasNombre.getContext('2d');
             canvasNombre.width = 1024; 
@@ -139,8 +133,6 @@
             ctxNombre.font = '900 80px -apple-system, BlinkMacSystemFont, sans-serif';
             ctxNombre.fillStyle = '#ffffff';
             ctxNombre.textAlign = 'center';
-            
-            // Neon Glow Rosado de alta intensidad
             ctxNombre.shadowColor = '#ff4757';
             ctxNombre.shadowBlur = 30;
             ctxNombre.strokeStyle = '#ff4757';
@@ -156,7 +148,7 @@
             nombreSprite.position.set(0, 0, 0); 
             scene.add(nombreSprite);
 
-            // NUBE MASIVA DE PALABRAS ALREDEDOR
+            // Nube de palabras flotantes
             nubePalabrasGroup = new THREE.Group();
             scene.add(nubePalabrasGroup);
 
@@ -179,7 +171,7 @@
 
                 const angulo = Math.random() * Math.PI * 2;
                 const altura = (Math.random() - 0.5) * 320; 
-                const distancia = 120 + Math.random() * 160; 
+                const distancia = 130 + Math.random() * 160; 
 
                 spriteWord.position.x = Math.cos(angulo) * distancia;
                 spriteWord.position.z = Math.sin(angulo) * distancia;
@@ -189,13 +181,11 @@
                 nubePalabrasGroup.add(spriteWord);
             });
 
-            // Renderizador con soporte optimizado para móviles
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+            renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
             container.appendChild(renderer.domElement);
 
-            // Eventos unificados para mouse y pantallas táctiles
             container.addEventListener('pointerdown', onPointerDown, { passive: true });
             window.addEventListener('resize', onWindowResize, false);
         }
@@ -204,7 +194,6 @@
             isUserInteracting = true;
             pointerX = event.clientX;
             pointerY = event.clientY;
-
             document.addEventListener('pointermove', onPointerMove, { passive: true });
             document.addEventListener('pointerup', onPointerUp, false);
         }
@@ -212,10 +201,8 @@
         function onPointerMove(event) {
             const deltaX = event.clientX - pointerX;
             const deltaY = event.clientY - pointerY;
-
             lon -= deltaX * 0.2;
             lat += deltaY * 0.2;
-
             pointerX = event.clientX;
             pointerY = event.clientY;
         }
@@ -240,14 +227,16 @@
         function update() {
             const tiempo = Date.now() * 0.001;
 
-            // Movimiento del Planeta Aleximar (Rotación y traslación sutil)
-            nombreSprite.rotation.z = Math.sin(tiempo * 0.25) * 0.04;
-            nombreSprite.position.y = Math.sin(tiempo * 1.2) * 5;
-            nombreSprite.position.x = Math.cos(tiempo * 0.7) * 3;
+            if (nombreSprite) {
+                nombreSprite.rotation.z = Math.sin(tiempo * 0.25) * 0.04;
+                nombreSprite.position.y = Math.sin(tiempo * 1.2) * 5;
+                nombreSprite.position.x = Math.cos(tiempo * 0.7) * 3;
+            }
 
-            // Órbita de la mega nube de palabras
-            nubePalabrasGroup.rotation.y = tiempo * 0.04;
-            nubePalabrasGroup.rotation.x = Math.sin(tiempo * 0.08) * 0.04;
+            if (nubePalabrasGroup) {
+                nubePalabrasGroup.rotation.y = tiempo * 0.04;
+                nubePalabrasGroup.rotation.x = Math.sin(tiempo * 0.08) * 0.04;
+            }
 
             if (isUserInteracting === false) {
                 lon += 0.05; 
