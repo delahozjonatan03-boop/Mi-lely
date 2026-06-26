@@ -17,10 +17,11 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #050409;
-            font-family: Arial, sans-serif;
+            background-color: #0b0914;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
+        /* Contenedor del espacio 3D */
         #canvas-container {
             width: 100%;
             height: 100%;
@@ -34,6 +35,48 @@
 
         #canvas-container:active {
             cursor: grabbing;
+        }
+
+        /* Nombre central fijo y blindado en CSS */
+        .center-ui {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+            z-index: 10;
+            width: 90%;
+            animation: floatName 4s ease-in-out infinite;
+        }
+
+        .center-ui h1 {
+            font-size: 4.5rem;
+            color: #ffffff;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            /* Borde rosado brillante neón */
+            -webkit-text-stroke: 2px #ff4757;
+            text-shadow: 0 0 15px rgba(255, 71, 87, 0.9),
+                         0 0 30px rgba(255, 71, 87, 0.6),
+                         0 0 50px #ff4757;
+            margin-bottom: 5px;
+        }
+
+        .center-ui p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animación de flotación estilo planeta */
+        @keyframes floatName {
+            0%, 100% { transform: translate(-50%, -52%) rotate(-1deg); }
+            50% { transform: translate(-50%, -48%) rotate(1deg); }
         }
 
         .instruction {
@@ -55,18 +98,27 @@
             0%, 100% { opacity: 0.5; }
             50% { opacity: 1; }
         }
+
+        @media (max-width: 768px) {
+            .center-ui h1 { font-size: 2.8rem; -webkit-text-stroke: 1.5px #ff4757; }
+            .center-ui p { font-size: 0.8rem; }
+        }
     </style>
 </head>
 <body>
 
     <div id="canvas-container"></div>
-    <div class="instruction">Arrastra la pantalla para orbitar y explorar el espacio</div>
+
+    <div class="center-ui">
+        <h1>ALEXIMAR</h1> 
+        <p>Mi Universo Entero</p>
+    </div>
+
+    <div class="instruction">Arrastra la pantalla para explorar el espacio</div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
-        const nombrePlaneta = "ALEXIMAR";
-
         const palabrasBase = [
             "Hermosa", "Mi felicidad", "Mi musa", "Te amo", "Princesa", 
             "Mi vida", "Perfecta", "Única", "Inteligente", "Mi luz", 
@@ -90,7 +142,6 @@
         let pointerX = 0, pointerY = 0;
         let lon = 0, lat = 0, phi = 0, theta = 0;
         
-        let nombreSprite; 
         let nubePalabrasGroup; 
 
         const container = document.getElementById('canvas-container');
@@ -100,13 +151,13 @@
 
         function init() {
             scene = new THREE.Scene();
-            scene.background = new THREE.Color('#06040a'); 
+            scene.background = new THREE.Color('#0c0919'); // Fondo espacial un toque más claro y violáceo
 
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1100);
 
-            // Estrellas fijas nativas
+            // Estrellas nativas
             const estrellasGeometry = new THREE.BufferGeometry();
-            const estrellasCount = 1000;
+            const estrellasCount = 1200;
             const estrellasPos = new Float32Array(estrellasCount * 3);
 
             for(let i = 0; i < estrellasCount * 3; i++) {
@@ -116,7 +167,7 @@
             estrellasGeometry.setAttribute('position', new THREE.BufferAttribute(estrellasPos, 3));
             const estrellasMaterial = new THREE.PointsMaterial({
                 color: 0xffffff,
-                size: 1.5,
+                size: 1.6,
                 transparent: true,
                 opacity: 0.9
             });
@@ -147,7 +198,7 @@
 
                 const angulo = Math.random() * Math.PI * 2;
                 const altura = (Math.random() - 0.5) * 320; 
-                const distancia = 130 + Math.random() * 160; 
+                const distancia = 140 + Math.random() * 160; 
 
                 spriteWord.position.x = Math.cos(angulo) * distancia;
                 spriteWord.position.z = Math.sin(angulo) * distancia;
@@ -156,32 +207,6 @@
                 spriteWord.scale.set(55, 14, 1);
                 nubePalabrasGroup.add(spriteWord);
             });
-
-            // PARCHE: Render del nombre central con retraso seguro para asegurar fuentes cargadas
-            setTimeout(() => {
-                const canvasNombre = document.createElement('canvas');
-                const ctxNombre = canvasNombre.getContext('2d');
-                canvasNombre.width = 1024; 
-                canvasNombre.height = 256;
-                
-                ctxNombre.font = '900 85px Arial';
-                ctxNombre.fillStyle = '#ffffff';
-                ctxNombre.textAlign = 'center';
-                ctxNombre.shadowColor = '#ff4757';
-                ctxNombre.shadowBlur = 35;
-                ctxNombre.strokeStyle = '#ff4757';
-                ctxNombre.lineWidth = 6;
-                
-                ctxNombre.strokeText(nombrePlaneta, 512, 140);
-                ctxNombre.fillText(nombrePlaneta, 512, 140);
-
-                const textureNombre = new THREE.CanvasTexture(canvasNombre);
-                const materialNombre = new THREE.SpriteMaterial({ map: textureNombre, transparent: true });
-                nombreSprite = new THREE.Sprite(materialNombre);
-                nombreSprite.scale.set(130, 32, 1); 
-                nombreSprite.position.set(0, 0, 0); 
-                scene.add(nombreSprite);
-            }, 500);
 
             renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -228,12 +253,6 @@
 
         function update() {
             const tiempo = Date.now() * 0.001;
-
-            if (nombreSprite) {
-                nombreSprite.rotation.z = Math.sin(tiempo * 0.25) * 0.04;
-                nombreSprite.position.y = Math.sin(tiempo * 1.2) * 5;
-                nombreSprite.position.x = Math.cos(tiempo * 0.7) * 3;
-            }
 
             if (nubePalabrasGroup) {
                 nubePalabrasGroup.rotation.y = tiempo * 0.04;
