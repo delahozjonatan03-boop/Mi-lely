@@ -85,7 +85,7 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -133,7 +133,7 @@
     header {
       text-align: center;
       color: #fff5f8;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .badge-top {
@@ -161,8 +161,80 @@
       color: #e2c5d1;
       font-size: 0.96rem;
       max-width: 540px;
-      margin: 0 auto;
+      margin: 0 auto 14px;
       line-height: 1.5;
+    }
+
+    /* Barra de permiso de notificaciones */
+    .notif-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .notif-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid #ff9bb5;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .notif-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .notif-btn:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    .notif-status {
+      font-size: 0.82rem;
+      color: #f4d69e;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Aviso en pantalla al cambiar de día */
+    .day-change-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #fff3c4, #ffe1ec);
+      color: #2a1820;
+      border: 1px solid #e6b86a;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      font-size: 0.92rem;
+    }
+
+    .day-change-banner.visible {
+      display: flex;
+    }
+
+    .day-change-banner button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Tarjeta principal */
@@ -414,7 +486,17 @@
       <div class="badge-top">13 de diciembre 2026 — 1 de enero 2027</div>
       <h1 id="pageTitle">Cada día hasta que acabe el año</h1>
       <p>Un mensaje distinto cada día a las 12:00 AM, para que a pesar de la distancia sepas cuánto te pienso y cuánto te amo.</p>
+      <div class="notif-toolbar">
+        <button type="button" class="notif-btn" id="requestNotifBtn">🔔 Solicitar permiso de notificaciones</button>
+        <span class="notif-status" id="notifStatus">Estado: comprobando...</span>
+      </div>
     </header>
+
+    <!-- Aviso visible en pantalla cuando cambia de día -->
+    <div class="day-change-banner" id="dayChangeBanner" role="alert">
+      <span id="dayChangeText">¡Cambió el día! Un nuevo mensaje se ha desbloqueado.</span>
+      <button type="button" id="closeBannerBtn">Entendido</button>
+    </div>
 
     <main class="letter-card" id="letterCard">
       <!-- Se renderiza dinámicamente con JavaScript -->
@@ -442,13 +524,12 @@
     // =========================================================
     const CONFIG = {
       nombreDestinataria: "Lely",
-      tituloPagina: "Cada día hasta que acabe el año",
+      tituloPagina: "Para Lely — Cada día hasta que acabe el año",
       firma: "Con todo mi amor, siempre tuyo.",
       // Fecha de inicio: 13 de diciembre de 2026 a las 00:00:00 (Mes 11 = Diciembre)
       fechaInicio: new Date(2026, 11, 13, 0, 0, 0)
     };
 
-    // Día 1 (13 de diciembre) no lleva historia; los días 2 al 20 tienen su historia diaria
     const DIAS_CONTENIDO = [
       {
         dia: 1,
@@ -459,7 +540,7 @@
         dia: 2,
         fechaTexto: "14 de diciembre de 2026",
         titulo: "El primer mensaje después de medianoche",
-        texto: `Yorgelys, hoy se abre el primer mensaje de esta cuenta regresiva hacia el final del año. Aunque no estemos juntos físicamente, quería crear este rincón solo para ti, para que cada día tengas una prueba escrita de lo mucho que significas en mi vida.\n\nNo importa cuántos kilómetros o circunstancias haya de por medio: mi corazón sigue eligiéndote cada mañana.`
+        texto: `Lely, hoy se abre el primer mensaje de esta cuenta regresiva hacia el final del año. Aunque no estemos juntos físicamente, quería crear este rincón solo para ti, para que cada día tengas una prueba escrita de lo mucho que significas en mi vida.\n\nNo importa cuántos kilómetros o circunstancias haya de por medio: mi corazón sigue eligiéndote cada mañana.`
       },
       {
         dia: 3,
@@ -572,7 +653,75 @@
     ];
 
     // =========================================================
-    // 2. LÓGICA DE FECHAS, SIMULACIÓN Y RENDERIZADO
+    // 2. PERMISOS DE NOTIFICACIÓN Y AVISO DE CAMBIO DE DÍA
+    // =========================================================
+    const requestNotifBtn = document.getElementById("requestNotifBtn");
+    const notifStatusEl = document.getElementById("notifStatus");
+    const dayChangeBanner = document.getElementById("dayChangeBanner");
+    const dayChangeText = document.getElementById("dayChangeText");
+    const closeBannerBtn = document.getElementById("closeBannerBtn");
+
+    function actualizarEstadoNotificacionUI() {
+      if (!("Notification" in window)) {
+        notifStatusEl.textContent = "Estado: este navegador no admite notificaciones";
+        requestNotifBtn.disabled = true;
+        return;
+      }
+
+      if (Notification.permission === "granted") {
+        notifStatusEl.textContent = "Estado: permiso concedido";
+        requestNotifBtn.textContent = "🔔 Notificaciones permitidas";
+      } else if (Notification.permission === "denied") {
+        notifStatusEl.textContent = "Estado: permiso bloqueado en el navegador";
+        requestNotifBtn.textContent = "🔔 Permiso bloqueado";
+      } else {
+        notifStatusEl.textContent = "Estado: permiso pendiente";
+        requestNotifBtn.textContent = "🔔 Solicitar permiso de notificaciones";
+      }
+    }
+
+    async function solicitarPermisoNotificaciones() {
+      if (!("Notification" in window)) {
+        actualizarEstadoNotificacionUI();
+        return;
+      }
+
+      if (Notification.permission === "default") {
+        await Notification.requestPermission();
+      }
+      actualizarEstadoNotificacionUI();
+    }
+
+    function lanzarNotificacionNavegadorSiPermitida(diaDesbloqueado) {
+      if (!("Notification" in window)) return;
+      if (Notification.permission !== "granted") return;
+
+      const info = DIAS_CONTENIDO[diaDesbloqueado - 1];
+      const cuerpo = info && info.titulo
+        ? `Día ${diaDesbloqueado} (${info.fechaTexto}): ${info.titulo}`
+        : `Se abrió el Día ${diaDesbloqueado} para ${CONFIG.nombreDestinataria}.`;
+
+      try {
+        new Notification(CONFIG.tituloPagina, { body: cuerpo });
+      } catch (e) {
+        // Algunos entornos móviles exigen ServiceWorker para new Notification(); el banner en pantalla sigue visible.
+      }
+    }
+
+    function mostrarAvisoCambioDiaEnPantalla(diaDesbloqueado) {
+      const info = DIAS_CONTENIDO[diaDesbloqueado - 1];
+      const fechaLabel = info ? ` (${info.fechaTexto})` : "";
+      dayChangeText.textContent = `¡Cambió el día! Ya está disponible el Día ${diaDesbloqueado}${fechaLabel} para ${CONFIG.nombreDestinataria}.`;
+      dayChangeBanner.classList.add("visible");
+    }
+
+    requestNotifBtn.addEventListener("click", solicitarPermisoNotificaciones);
+    closeBannerBtn.addEventListener("click", () => {
+      dayChangeBanner.classList.remove("visible");
+    });
+
+    // =========================================================
+    // 3. LÓGICA DE FECHAS, SIMULACIÓN Y RENDERIZADO
     // =========================================================
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
     let fechaSimulada = null;
@@ -607,7 +756,6 @@
         fechaSimulada = null;
       } else {
         const idx = Number(e.target.value);
-        // Simula las 10:00 AM de ese día
         fechaSimulada = new Date(
           CONFIG.fechaInicio.getFullYear(),
           CONFIG.fechaInicio.getMonth(),
@@ -629,7 +777,7 @@
 
     function calcularDiaDesbloqueado(ahora) {
       const diffMs = ahora - CONFIG.fechaInicio;
-      if (diffMs < 0) return 0; // Aún no llega el 13 de diciembre
+      if (diffMs < 0) return 0;
       const dia = Math.floor(diffMs / MS_POR_DIA) + 1;
       return Math.min(dia, DIAS_CONTENIDO.length);
     }
@@ -650,7 +798,6 @@
 
       const info = DIAS_CONTENIDO[diaAMostrar - 1];
 
-      // Día 1 (Hoy 13 de diciembre): Sin frase, solo aviso de apertura a las 12:00 AM y contador
       if (info.esDiaInicialSinFrase) {
         card.innerHTML = `
           <div class="meta-row">
@@ -665,7 +812,7 @@
               Mira el contador de abajo para ver exactamente cuánto falta para que se desbloquee el segundo día y comiencen tus mensajes diarios hasta que acabe el año.
             </p>
             <div class="daily-love-box" style="text-align: left; margin-top: 20px;">
-              <div class="love-tag">Recordatorio diario para ${CONFIG.nombreDestinataria}</div>
+              <div class="love-tag">Recordatorio diario para mi lely</div>
               <p>Aunque hoy no estemos juntos, quiero que sepas que <strong>te amo 3 millones 💗</strong> y te extraño cada día hasta que acabe el año.</p>
             </div>
           </div>
@@ -673,7 +820,6 @@
         return;
       }
 
-      // Días 2 al 20: Historia diaria + bloque fijo de cuánto la amas y extrañas
       card.innerHTML = `
         <div class="meta-row">
           <span class="day-pill">Día ${info.dia} de ${DIAS_CONTENIDO.length}</span>
@@ -682,7 +828,7 @@
         <h2 class="story-title">${info.titulo}</h2>
         <div class="story-body">${info.texto}</div>
         <div class="daily-love-box">
-          <div class="love-tag">Para ${CONFIG.nombreDestinataria} — Cada día hasta fin de año</div>
+          <div class="love-tag"> Cada día hasta fin de año</div>
           <p>No estamos juntos hoy, pero quiero que nunca olvides cuánto te extraño y que <strong>te amo 3 millones 💗</strong>.</p>
         </div>
         <div class="signature">${CONFIG.firma}</div>
@@ -724,7 +870,6 @@
       const mEl = document.getElementById("cdMinutes");
       const sEl = document.getElementById("cdSeconds");
 
-      // Próxima medianoche (12:00 AM)
       let objetivo;
       if (diaDesbloqueado === 0) {
         objetivo = CONFIG.fechaInicio;
@@ -757,10 +902,15 @@
       const ahora = obtenerAhora();
       const diaDesbloqueado = calcularDiaDesbloqueado(ahora);
 
-      // Si cambió la medianoche automáticamente, vuelve al día nuevo
       if (ultimoDiaRegistrado !== diaDesbloqueado) {
+        const esCambioEnVivo = ultimoDiaRegistrado !== null;
         ultimoDiaRegistrado = diaDesbloqueado;
         diaSeleccionadoManual = null;
+
+        if (esCambioEnVivo && diaDesbloqueado > 0) {
+          mostrarAvisoCambioDiaEnPantalla(diaDesbloqueado);
+          lanzarNotificacionNavegadorSiPermitida(diaDesbloqueado);
+        }
       }
 
       const diaAMostrar = diaSeleccionadoManual || diaDesbloqueado;
@@ -769,7 +919,7 @@
       actualizarContador(ahora, diaDesbloqueado);
     }
 
-    // Inicializar y actualizar cada segundo (detecta las 12:00 AM al instante)
+    actualizarEstadoNotificacionUI();
     actualizarVista();
     setInterval(() => {
       if (fechaSimulada) {
