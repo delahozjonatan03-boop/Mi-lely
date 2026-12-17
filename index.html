@@ -9,14 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #1c0b13;
-      --bg-bottom: #2d111e;
-      --card-bg: #fffaf5;
-      --card-border: #ead8c7;
-      --ink-main: #2a1820;
-      --ink-soft: #6c535e;
-      --accent: #a82448;
-      --accent-soft: #f9e6ec;
+      --bg-top: #180b29;
+      --bg-bottom: #2d134a;
+      --card-bg: #fcf9ff;
+      --card-border: #e2cffc;
+      --ink-main: #231433;
+      --ink-soft: #644d7d;
+      --accent: #7b2cbf;
+      --accent-soft: #f4ebff;
       --gold: #c89646;
       --gold-soft: #fbf4e6;
     }
@@ -52,7 +52,7 @@
     .petal {
       position: absolute;
       top: -10%;
-      color: rgba(255, 192, 203, 0.18);
+      color: rgba(216, 180, 254, 0.22);
       font-size: 16px;
       animation: fall linear infinite;
     }
@@ -80,7 +80,7 @@
       z-index: 10;
       width: 100%;
       max-width: 720px;
-      background: rgba(255, 250, 245, 0.12);
+      background: rgba(252, 249, 255, 0.12);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
@@ -91,7 +91,7 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      color: #f7e9ef;
+      color: #f4ebff;
       font-size: 0.82rem;
     }
 
@@ -118,7 +118,7 @@
     }
 
     .sim-bar select option {
-      background: #2d111e;
+      background: #2d134a;
       color: #fff;
     }
 
@@ -132,7 +132,7 @@
 
     header {
       text-align: center;
-      color: #fff5f8;
+      color: #f8f2ff;
       margin-bottom: 20px;
     }
 
@@ -158,11 +158,22 @@
     }
 
     header p {
-      color: #e2c5d1;
+      color: #decbf5;
       font-size: 0.96rem;
       max-width: 540px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       line-height: 1.5;
+    }
+
+    .purple-note {
+      display: inline-block;
+      background: rgba(157, 78, 221, 0.24);
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      color: #f3e5ff;
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin: 2px auto 14px;
     }
 
     /* Barra de permiso de notificaciones */
@@ -178,7 +189,7 @@
     .notif-btn {
       background: var(--accent);
       color: #fff;
-      border: 1px solid #ff9bb5;
+      border: 1px solid #d8b4fe;
       border-radius: 999px;
       padding: 8px 16px;
       font-size: 0.85rem;
@@ -211,9 +222,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(135deg, #fff3c4, #ffe1ec);
-      color: #2a1820;
-      border: 1px solid #e6b86a;
+      background: linear-gradient(135deg, #fff3c4, #f3e5ff);
+      color: #231433;
+      border: 1px solid #d8b4fe;
       border-radius: 16px;
       padding: 14px 18px;
       margin-bottom: 18px;
@@ -351,18 +362,18 @@
 
     /* Caja de cuenta regresiva */
     .countdown-box {
-      background: rgba(255, 250, 245, 0.08);
-      border: 1px solid rgba(255, 250, 245, 0.16);
+      background: rgba(252, 249, 255, 0.08);
+      border: 1px solid rgba(252, 249, 255, 0.16);
       border-radius: 18px;
       padding: 18px 20px;
       text-align: center;
-      color: #fff5f8;
+      color: #f8f2ff;
       margin-bottom: 24px;
     }
 
     .countdown-title {
       font-size: 0.88rem;
-      color: #e6c6d3;
+      color: #decbf5;
       margin-bottom: 12px;
     }
 
@@ -393,16 +404,16 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #d9b8c6;
+      color: #cfb7eb;
     }
 
     /* Mapa de los 20 días */
     .calendar-section {
-      background: rgba(255, 250, 245, 0.06);
-      border: 1px solid rgba(255, 250, 245, 0.14);
+      background: rgba(252, 249, 255, 0.06);
+      border: 1px solid rgba(252, 249, 255, 0.14);
       border-radius: 18px;
       padding: 20px;
-      color: #fff5f8;
+      color: #f8f2ff;
     }
 
     .calendar-section h3 {
@@ -415,7 +426,7 @@
     .calendar-sub {
       text-align: center;
       font-size: 0.84rem;
-      color: #d9b8c6;
+      color: #cfb7eb;
       margin-bottom: 16px;
     }
 
@@ -432,12 +443,12 @@
       font-size: 0.8rem;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.05);
-      color: #d9b8c6;
+      color: #cfb7eb;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .day-tile.unlocked {
-      background: rgba(255, 250, 245, 0.15);
+      background: rgba(252, 249, 255, 0.15);
       color: #fff;
       cursor: pointer;
       border-color: rgba(244, 214, 158, 0.45);
@@ -445,13 +456,13 @@
 
     .day-tile.unlocked:hover {
       transform: translateY(-2px);
-      background: rgba(255, 250, 245, 0.24);
+      background: rgba(252, 249, 255, 0.24);
     }
 
     .day-tile.active {
       background: var(--accent);
       color: #fff;
-      border-color: #ff9bb5;
+      border-color: #d8b4fe;
       font-weight: 600;
     }
 
@@ -486,6 +497,7 @@
       <div class="badge-top">13 de diciembre 2026 — 1 de enero 2027</div>
       <h1 id="pageTitle">Cada día hasta que acabe el año</h1>
       <p>Un mensaje distinto cada día a las 12:00 AM, para que a pesar de la distancia sepas cuánto te pienso y cuánto te amo.</p>
+      <div class="purple-note">💜 Le cambié a color morado porque sé cuánto te gusta el morado.</div>
       <div class="notif-toolbar">
         <button type="button" class="notif-btn" id="requestNotifBtn">🔔 Solicitar permiso de notificaciones</button>
         <span class="notif-status" id="notifStatus">Estado: comprobando...</span>
@@ -735,7 +747,7 @@
     for (let i = 0; i < 18; i++) {
       const petal = document.createElement("div");
       petal.className = "petal";
-      petal.textContent = i % 2 === 0 ? "💗" : "✦";
+      petal.textContent = i % 2 === 0 ? "💜" : "✦";
       petal.style.left = `${Math.random() * 100}%`;
       petal.style.animationDuration = `${9 + Math.random() * 10}s`;
       petal.style.animationDelay = `${Math.random() * 8}s`;
@@ -813,7 +825,7 @@
             </p>
             <div class="daily-love-box" style="text-align: left; margin-top: 20px;">
               <div class="love-tag">Recordatorio diario para mi lely</div>
-              <p>Aunque hoy no estemos juntos, quiero que sepas que <strong>te amo 3 millones 💗</strong> y te extraño cada día hasta que acabe el año.</p>
+              <p>Aunque hoy no estemos juntos, quiero que sepas que <strong>te amo 3 millones 💜</strong> y te extraño cada día hasta que acabe el año.</p>
             </div>
           </div>
         `;
@@ -829,7 +841,7 @@
         <div class="story-body">${info.texto}</div>
         <div class="daily-love-box">
           <div class="love-tag"> Cada día hasta fin de año</div>
-          <p>No estamos juntos hoy, pero quiero que nunca olvides cuánto te extraño y que <strong>te amo 3 millones 💗</strong>.</p>
+          <p>No estamos juntos hoy, pero quiero que nunca olvides cuánto te extraño y que <strong>te amo 3 millones 💜</strong>.</p>
         </div>
         <div class="signature">${CONFIG.firma}</div>
       `;
@@ -878,7 +890,7 @@
         objetivo = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1, 0, 0, 0);
         label.textContent = `Tiempo restante para que se desbloquee el Día ${diaDesbloqueado + 1} (12:00 AM):`;
       } else {
-        label.textContent = "Todos los mensajes hasta el cierre del año han sido desbloqueados 💗";
+        label.textContent = "Todos los mensajes hasta el cierre del año han sido desbloqueados 💜";
         hEl.textContent = "00";
         mEl.textContent = "00";
         sEl.textContent = "00";
