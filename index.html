@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cada día hasta que acabe el año</title>
+  <title>Para Lely — Cada día hasta que acabe el año</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #180b29;
-      --bg-bottom: #2d134a;
-      --card-bg: #fcf9ff;
-      --card-border: #e2cffc;
-      --ink-main: #231433;
-      --ink-soft: #644d7d;
-      --accent: #7b2cbf;
-      --accent-soft: #f4ebff;
-      --gold: #c89646;
-      --gold-soft: #fbf4e6;
+      --bg-top: #1c0b14;
+      --bg-bottom: #311223;
+      --card-bg: #fff9fc;
+      --card-border: #f0d6e4;
+      --ink-main: #2b1622;
+      --ink-soft: #734d63;
+      --accent: #b8295a;
+      --accent-soft: #fce7ef;
+      --gold: #d88aa8;
+      --gold-soft: #fdf0f5;
+      --ok-bg: #e9f7ee;
+      --ok-border: #8ad1a5;
+      --ok-ink: #1b5e34;
     }
 
     * {
@@ -52,7 +55,7 @@
     .petal {
       position: absolute;
       top: -10%;
-      color: rgba(216, 180, 254, 0.22);
+      color: rgba(255, 192, 224, 0.22);
       font-size: 16px;
       animation: fall linear infinite;
     }
@@ -80,7 +83,7 @@
       z-index: 10;
       width: 100%;
       max-width: 720px;
-      background: rgba(252, 249, 255, 0.12);
+      background: rgba(255, 249, 252, 0.12);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
@@ -91,7 +94,7 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      color: #f4ebff;
+      color: #fbe9f3;
       font-size: 0.82rem;
     }
 
@@ -118,7 +121,7 @@
     }
 
     .sim-bar select option {
-      background: #2d134a;
+      background: #2b1224;
       color: #fff;
     }
 
@@ -132,7 +135,7 @@
 
     header {
       text-align: center;
-      color: #f8f2ff;
+      color: #fff5fa;
       margin-bottom: 20px;
     }
 
@@ -140,9 +143,9 @@
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(200, 150, 70, 0.2);
-      border: 1px solid rgba(200, 150, 70, 0.45);
-      color: #f4d69e;
+      background: rgba(216, 138, 168, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
       font-size: 0.78rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -158,22 +161,11 @@
     }
 
     header p {
-      color: #decbf5;
+      color: #edd0e1;
       font-size: 0.96rem;
       max-width: 540px;
-      margin: 0 auto 12px;
+      margin: 0 auto 14px;
       line-height: 1.5;
-    }
-
-    .purple-note {
-      display: inline-block;
-      background: rgba(157, 78, 221, 0.24);
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      color: #f3e5ff;
-      font-size: 0.88rem;
-      padding: 8px 16px;
-      border-radius: 999px;
-      margin: 2px auto 14px;
     }
 
     /* Barra de permiso de notificaciones */
@@ -189,7 +181,7 @@
     .notif-btn {
       background: var(--accent);
       color: #fff;
-      border: 1px solid #d8b4fe;
+      border: 1px solid var(--gold);
       border-radius: 999px;
       padding: 8px 16px;
       font-size: 0.85rem;
@@ -209,22 +201,22 @@
 
     .notif-status {
       font-size: 0.82rem;
-      color: #f4d69e;
+      color: var(--gold-soft);
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 6px 12px;
       border-radius: 999px;
     }
 
-    /* Aviso en pantalla al cambiar de día */
+    /* Aviso visible en pantalla cuando cambia de día */
     .day-change-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(135deg, #fff3c4, #f3e5ff);
-      color: #231433;
-      border: 1px solid #d8b4fe;
+      background: linear-gradient(135deg, var(--gold-soft), var(--accent-soft));
+      color: var(--ink-main);
+      border: 1px solid var(--gold);
       border-radius: 16px;
       padding: 14px 18px;
       margin-bottom: 18px;
@@ -360,20 +352,70 @@
       color: var(--ink-soft);
     }
 
+    /* Confirmación de lectura diaria */
+    .read-confirm-area {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .confirm-read-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .confirm-read-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .confirm-read-btn.confirmed {
+      background: #227a43;
+    }
+
+    .read-feedback {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-ink);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .read-feedback.visible {
+      display: block;
+    }
+
     /* Caja de cuenta regresiva */
     .countdown-box {
-      background: rgba(252, 249, 255, 0.08);
-      border: 1px solid rgba(252, 249, 255, 0.16);
+      background: rgba(255, 249, 252, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
       padding: 18px 20px;
       text-align: center;
-      color: #f8f2ff;
+      color: #fff5fa;
       margin-bottom: 24px;
     }
 
     .countdown-title {
       font-size: 0.88rem;
-      color: #decbf5;
+      color: #edd0e1;
       margin-bottom: 12px;
     }
 
@@ -396,7 +438,7 @@
       display: block;
       font-size: 1.5rem;
       font-weight: 600;
-      color: #f6d594;
+      color: var(--gold-soft);
       font-variant-numeric: tabular-nums;
     }
 
@@ -404,16 +446,16 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #cfb7eb;
+      color: #dfc0d3;
     }
 
     /* Mapa de los 20 días */
     .calendar-section {
-      background: rgba(252, 249, 255, 0.06);
-      border: 1px solid rgba(252, 249, 255, 0.14);
+      background: rgba(255, 249, 252, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 18px;
       padding: 20px;
-      color: #f8f2ff;
+      color: #fff5fa;
     }
 
     .calendar-section h3 {
@@ -426,7 +468,7 @@
     .calendar-sub {
       text-align: center;
       font-size: 0.84rem;
-      color: #cfb7eb;
+      color: #dfc0d3;
       margin-bottom: 16px;
     }
 
@@ -443,26 +485,26 @@
       font-size: 0.8rem;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.05);
-      color: #cfb7eb;
+      color: #dfc0d3;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .day-tile.unlocked {
-      background: rgba(252, 249, 255, 0.15);
+      background: rgba(255, 249, 252, 0.15);
       color: #fff;
       cursor: pointer;
-      border-color: rgba(244, 214, 158, 0.45);
+      border-color: var(--gold);
     }
 
     .day-tile.unlocked:hover {
       transform: translateY(-2px);
-      background: rgba(252, 249, 255, 0.24);
+      background: rgba(255, 249, 252, 0.24);
     }
 
     .day-tile.active {
       background: var(--accent);
       color: #fff;
-      border-color: #d8b4fe;
+      border-color: var(--gold-soft);
       font-weight: 600;
     }
 
@@ -495,9 +537,8 @@
   <div class="container">
     <header>
       <div class="badge-top">13 de diciembre 2026 — 1 de enero 2027</div>
-      <h1 id="pageTitle">Cada día hasta que acabe el año</h1>
+      <h1 id="pageTitle">Para Lely — Cada día hasta que acabe el año</h1>
       <p>Un mensaje distinto cada día a las 12:00 AM, para que a pesar de la distancia sepas cuánto te pienso y cuánto te amo.</p>
-      <div class="purple-note">💜 Le cambié a color morado porque sé cuánto te gusta el morado.</div>
       <div class="notif-toolbar">
         <button type="button" class="notif-btn" id="requestNotifBtn">🔔 Solicitar permiso de notificaciones</button>
         <span class="notif-status" id="notifStatus">Estado: comprobando...</span>
@@ -532,12 +573,117 @@
 
   <script>
     // =========================================================
-    // 1. CONFIGURACIÓN GENERAL Y MENSAJES DIARIOS PARA LELY
+    // 1. PALETAS SOLO MORADOS Y ROSADOS (AUTOMÁTICAS AL INGRESAR)
+    // =========================================================
+    const PALETAS_MORADO_ROSADO = [
+      {
+        nombre: "Rosa Vino y Rubor",
+        bgTop: "#1c0b14",
+        bgBottom: "#311223",
+        cardBg: "#fff9fc",
+        cardBorder: "#f0d6e4",
+        inkMain: "#2b1622",
+        inkSoft: "#734d63",
+        accent: "#b8295a",
+        accentSoft: "#fce7ef",
+        gold: "#d88aa8",
+        goldSoft: "#fdf0f5"
+      },
+      {
+        nombre: "Morado Real y Orquídea",
+        bgTop: "#150a24",
+        bgBottom: "#291442",
+        cardBg: "#fcfaff",
+        cardBorder: "#e2d4f5",
+        inkMain: "#211433",
+        inkSoft: "#634c82",
+        accent: "#7a2ec9",
+        accentSoft: "#f3e8ff",
+        gold: "#c78ce8",
+        goldSoft: "#f8f0ff"
+      },
+      {
+        nombre: "Magenta y Malva",
+        bgTop: "#1e0b1f",
+        bgBottom: "#38133a",
+        cardBg: "#fff9fe",
+        cardBorder: "#edd4ed",
+        inkMain: "#2b152b",
+        inkSoft: "#734b73",
+        accent: "#a6267c",
+        accentSoft: "#fbe8f5",
+        gold: "#d982be",
+        goldSoft: "#fcf0f9"
+      },
+      {
+        nombre: "Lavanda y Rosa Suave",
+        bgTop: "#181026",
+        bgBottom: "#2d1d47",
+        cardBg: "#fdfaff",
+        cardBorder: "#e6dcf7",
+        inkMain: "#231936",
+        inkSoft: "#665685",
+        accent: "#9b4dca",
+        accentSoft: "#f5ecff",
+        gold: "#e099b8",
+        goldSoft: "#fef1f7"
+      },
+      {
+        nombre: "Fresa Oscura y Ciruela",
+        bgTop: "#1c0917",
+        bgBottom: "#36102b",
+        cardBg: "#fff8fc",
+        cardBorder: "#efd1e3",
+        inkMain: "#2b1424",
+        inkSoft: "#704964",
+        accent: "#c22768",
+        accentSoft: "#fde6f0",
+        gold: "#c982b5",
+        goldSoft: "#fbf0f8"
+      }
+    ];
+
+    function aplicarPaletaMoradoRosadoAlIngresar() {
+      if (!PALETAS_MORADO_ROSADO.length) return;
+
+      let ultimaIdx = -1;
+      try {
+        const guardada = sessionStorage.getItem("ultima_paleta_lely_idx");
+        if (guardada !== null) ultimaIdx = Number(guardada);
+      } catch (e) {}
+
+      let elegidoIdx = Math.floor(Math.random() * PALETAS_MORADO_ROSADO.length);
+      if (PALETAS_MORADO_ROSADO.length > 1 && elegidoIdx === ultimaIdx) {
+        elegidoIdx = (elegidoIdx + 1) % PALETAS_MORADO_ROSADO.length;
+      }
+
+      try {
+        sessionStorage.setItem("ultima_paleta_lely_idx", String(elegidoIdx));
+      } catch (e) {}
+
+      const p = PALETAS_MORADO_ROSADO[elegidoIdx];
+      const root = document.documentElement.style;
+      root.setProperty("--bg-top", p.bgTop);
+      root.setProperty("--bg-bottom", p.bgBottom);
+      root.setProperty("--card-bg", p.cardBg);
+      root.setProperty("--card-border", p.cardBorder);
+      root.setProperty("--ink-main", p.inkMain);
+      root.setProperty("--ink-soft", p.inkSoft);
+      root.setProperty("--accent", p.accent);
+      root.setProperty("--accent-soft", p.accentSoft);
+      root.setProperty("--gold", p.gold);
+      root.setProperty("--gold-soft", p.goldSoft);
+    }
+
+    aplicarPaletaMoradoRosadoAlIngresar();
+
+    // =========================================================
+    // 2. CONFIGURACIÓN GENERAL Y MENSAJES DIARIOS PARA LELY
     // =========================================================
     const CONFIG = {
       nombreDestinataria: "Lely",
-      tituloPagina: "Para mi nerrita — Cada día hasta que acabe el año",
-      firma: "Con todo mi amor, tu hombre de chocolate.",
+      tituloPagina: "Para Lely — Cada día hasta que acabe el año",
+      firma: "Con todo mi amor, siempre tuyo.",
       // Fecha de inicio: 13 de diciembre de 2026 a las 00:00:00 (Mes 11 = Diciembre)
       fechaInicio: new Date(2026, 11, 13, 0, 0, 0)
     };
@@ -552,7 +698,7 @@
         dia: 2,
         fechaTexto: "14 de diciembre de 2026",
         titulo: "El primer mensaje después de medianoche",
-        texto: `Lely, hoy se abre el primer mensaje de esta cuenta regresiva hacia el final del año. Aunque no estemos juntos físicamente, quería crear este rincón solo para ti, para que cada día tengas una prueba escrita de lo mucho que significas en mi vida.\n\nMi negra, se que prometí no dejarte sola, pero quiero que sepas que desde la distancia estaré contigo siempre, apoyándote, amándote como siempre lo hago, a partir de hoy, te escribiré todos los días hasta que termine el año, para que tengas siempre presente que jamás te dejaría sola en tus peores momentos, actualiza la paguina todos los dias para que aparezca desbloqueada la carta de ese dia, te amo 3 milones mi chiquita preciosa!!!.`
+        texto: `Lely, hoy se abre el primer mensaje de esta cuenta regresiva hacia el final del año. Aunque no estemos juntos físicamente, quería crear este rincón solo para ti, para que cada día tengas una prueba escrita de lo mucho que significas en mi vida.\n\nNo importa cuántos kilómetros o circunstancias haya de por medio: mi corazón sigue eligiéndote cada mañana.`
       },
       {
         dia: 3,
@@ -624,7 +770,7 @@
         dia: 14,
         fechaTexto: "26 de diciembre de 2026",
         titulo: "Los últimos días del año",
-        texto: `Entramos en la recta final del año y miro hacia atrás sabiendo que lo más bonito que llevo en el corazón eres tú. Cada día que pasa confirmo que lo que siento por ti es real, profundo y constante, solo de mirar al pasado y recordar ese 29 de marzo donde empezamos a hablar, y 6 días después nos vimos por primera vez, no olvido jamás esos días en los que realmente fui pero fui muy feliz, y sin mencionar los demás por que en realidad todo el tiempo que pasaba contigo me sentía el hombre más feliz del mundo por que tu presencia me daba tranquilidad, siempre te amaré por eso mi chiquita, mi nerrita hermosa!! \n\nSeguiré aquí, dejándote mis palabras hasta el último segundo de este año.`
+        texto: `Entramos en la recta final del año y miro hacia atrás sabiendo que lo más bonito que llevo en el corazón eres tú. Cada día que pasa confirmo que lo que siento por ti es real, profundo y constante.\n\nSeguiré aquí, dejándote mis palabras hasta el último segundo de este año.`
       },
       {
         dia: 15,
@@ -665,7 +811,7 @@
     ];
 
     // =========================================================
-    // 2. PERMISOS DE NOTIFICACIÓN Y AVISO DE CAMBIO DE DÍA
+    // 3. PERMISOS DE NOTIFICACIÓN Y AVISO DE CAMBIO DE DÍA
     // =========================================================
     const requestNotifBtn = document.getElementById("requestNotifBtn");
     const notifStatusEl = document.getElementById("notifStatus");
@@ -715,9 +861,7 @@
 
       try {
         new Notification(CONFIG.tituloPagina, { body: cuerpo });
-      } catch (e) {
-        // Algunos entornos móviles exigen ServiceWorker para new Notification(); el banner en pantalla sigue visible.
-      }
+      } catch (e) {}
     }
 
     function mostrarAvisoCambioDiaEnPantalla(diaDesbloqueado) {
@@ -733,7 +877,76 @@
     });
 
     // =========================================================
-    // 3. LÓGICA DE FECHAS, SIMULACIÓN Y RENDERIZADO
+    // 4. CONFIRMACIÓN DE LECTURA POR DÍA (LOCALSTORAGE)
+    // =========================================================
+    const STORAGE_KEY_LECTURAS = "confirmaciones_lectura_lely_v1";
+
+    function leerConfirmacionesGuardadas() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LECTURAS);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function guardarConfirmacionDia(diaNumero, horaTexto) {
+      const datos = leerConfirmacionesGuardadas();
+      datos[String(diaNumero)] = {
+        confirmado: true,
+        hora: horaTexto
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY_LECTURAS, JSON.stringify(datos));
+      } catch (e) {}
+    }
+
+    function bloqueConfirmacionHTML(diaNumero) {
+      const datos = leerConfirmacionesGuardadas();
+      const registro = datos[String(diaNumero)];
+      const estaConfirmado = Boolean(registro && registro.confirmado);
+      const mensajeTexto = estaConfirmado
+        ? `Confirmado: ${CONFIG.nombreDestinataria} marcó el Día ${diaNumero} como leído (${registro.hora}).`
+        : "";
+
+      return `
+        <div class="read-confirm-area">
+          <button
+            type="button"
+            class="confirm-read-btn ${estaConfirmado ? "confirmed" : ""}"
+            id="confirmReadBtn"
+            data-dia="${diaNumero}"
+          >
+            ${estaConfirmado ? "✓ Lectura confirmada hoy" : "💌 Confirmar que leí el mensaje de hoy"}
+          </button>
+          <div class="read-feedback ${estaConfirmado ? "visible" : ""}" id="readFeedback" role="status">
+            ${mensajeTexto}
+          </div>
+        </div>
+      `;
+    }
+
+    function enlazarConfirmacionLectura(diaNumero) {
+      const btn = document.getElementById("confirmReadBtn");
+      const feedback = document.getElementById("readFeedback");
+      if (!btn || !feedback) return;
+
+      btn.addEventListener("click", () => {
+        const ahoraReal = new Date();
+        const horaFormateada = ahoraReal.toLocaleTimeString("es-CO", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        guardarConfirmacionDia(diaNumero, horaFormateada);
+        btn.classList.add("confirmed");
+        btn.textContent = "✓ Lectura confirmada hoy";
+        feedback.textContent = `Confirmado: ${CONFIG.nombreDestinataria} marcó el Día ${diaNumero} como leído a las ${horaFormateada}.`;
+        feedback.classList.add("visible");
+      });
+    }
+
+    // =========================================================
+    // 5. LÓGICA DE FECHAS, SIMULACIÓN Y RENDERIZADO
     // =========================================================
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
     let fechaSimulada = null;
@@ -747,7 +960,7 @@
     for (let i = 0; i < 18; i++) {
       const petal = document.createElement("div");
       petal.className = "petal";
-      petal.textContent = i % 2 === 0 ? "💜" : "✦";
+      petal.textContent = i % 2 === 0 ? "💗" : "✦";
       petal.style.left = `${Math.random() * 100}%`;
       petal.style.animationDuration = `${9 + Math.random() * 10}s`;
       petal.style.animationDelay = `${Math.random() * 8}s`;
@@ -818,17 +1031,19 @@
           </div>
           <div class="day-one-notice">
             <div class="lock-icon">💌</div>
-            <h2>Hoy es el inicio</h2>
+            <h2>Hoy es el inicio, ${CONFIG.nombreDestinataria}</h2>
             <p>A las <strong>12:00 AM</strong> se abrirá el primer mensaje de ese único día.</p>
             <p style="font-size: 0.94rem; color: var(--ink-soft);">
               Mira el contador de abajo para ver exactamente cuánto falta para que se desbloquee el segundo día y comiencen tus mensajes diarios hasta que acabe el año.
             </p>
             <div class="daily-love-box" style="text-align: left; margin-top: 20px;">
-              <div class="love-tag">Recordatorio diario para mi lely</div>
-              <p>Aunque hoy no estemos juntos, quiero que sepas que <strong>te amo 3 millones 💜</strong> y te extraño cada día hasta que acabe el año.</p>
+              <div class="love-tag">Recordatorio diario para ${CONFIG.nombreDestinataria}</div>
+              <p>Aunque hoy no estemos juntos, quiero que sepas que <strong>te amo 3 millones 💗</strong> y te extraño cada día hasta que acabe el año.</p>
             </div>
+            ${bloqueConfirmacionHTML(info.dia)}
           </div>
         `;
+        enlazarConfirmacionLectura(info.dia);
         return;
       }
 
@@ -840,11 +1055,13 @@
         <h2 class="story-title">${info.titulo}</h2>
         <div class="story-body">${info.texto}</div>
         <div class="daily-love-box">
-          <div class="love-tag"> Cada día hasta fin de año</div>
-          <p>No estamos juntos hoy, pero quiero que nunca olvides cuánto te extraño y que <strong>te amo 3 millones 💜</strong>.</p>
+          <div class="love-tag">Para ${CONFIG.nombreDestinataria} — Cada día hasta fin de año</div>
+          <p>No estamos juntos hoy, pero quiero que nunca olvides cuánto te extraño y que <strong>te amo 3 millones 💗</strong>.</p>
         </div>
         <div class="signature">${CONFIG.firma}</div>
+        ${bloqueConfirmacionHTML(info.dia)}
       `;
+      enlazarConfirmacionLectura(info.dia);
     }
 
     function renderizarCalendario(diaDesbloqueado, diaActivo) {
@@ -890,7 +1107,7 @@
         objetivo = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1, 0, 0, 0);
         label.textContent = `Tiempo restante para que se desbloquee el Día ${diaDesbloqueado + 1} (12:00 AM):`;
       } else {
-        label.textContent = "Todos los mensajes hasta el cierre del año han sido desbloqueados 💜";
+        label.textContent = "Todos los mensajes hasta el cierre del año han sido desbloqueados 💗";
         hEl.textContent = "00";
         mEl.textContent = "00";
         sEl.textContent = "00";
