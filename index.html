@@ -684,6 +684,7 @@
       nombreDestinataria: "Lely",
       tituloPagina: "Para Lely — Cada día hasta que acabe el año",
       firma: "Con todo mi amor, siempre tuyo.",
+      whatsappNumero: "573021254480",
       // Fecha de inicio: 13 de diciembre de 2026 a las 00:00:00 (Mes 11 = Diciembre)
       fechaInicio: new Date(2026, 11, 13, 0, 0, 0)
     };
@@ -877,7 +878,7 @@
     });
 
     // =========================================================
-    // 4. CONFIRMACIÓN DE LECTURA POR DÍA (LOCALSTORAGE)
+    // 4. CONFIRMACIÓN DE LECTURA + REDIRECCIÓN A WHATSAPP
     // =========================================================
     const STORAGE_KEY_LECTURAS = "confirmaciones_lectura_lely_v1";
 
@@ -901,12 +902,23 @@
       } catch (e) {}
     }
 
+    function construirUrlWhatsApp(diaNumero) {
+      const info = DIAS_CONTENIDO[diaNumero - 1];
+      const fechaParte = info ? ` (${info.fechaTexto})` : "";
+      const numeroLimpio = String(CONFIG.whatsappNumero || "").replace(/\D/g, "");
+      const texto = `Hola, soy ${CONFIG.nombreDestinataria}: ya leí el mensaje del Día ${diaNumero}${fechaParte} 💗`;
+      const query = encodeURIComponent(texto);
+      return numeroLimpio
+        ? `https://wa.me/${numeroLimpio}?text=${query}`
+        : `https://wa.me/?text=${query}`;
+    }
+
     function bloqueConfirmacionHTML(diaNumero) {
       const datos = leerConfirmacionesGuardadas();
       const registro = datos[String(diaNumero)];
       const estaConfirmado = Boolean(registro && registro.confirmado);
       const mensajeTexto = estaConfirmado
-        ? `Confirmado: ${CONFIG.nombreDestinataria} marcó el Día ${diaNumero} como leído (${registro.hora}).`
+        ? `Confirmado: ${CONFIG.nombreDestinataria} marcó el Día ${diaNumero} como leído (${registro.hora}). Se abrió WhatsApp para avisarte.`
         : "";
 
       return `
@@ -917,7 +929,7 @@
             id="confirmReadBtn"
             data-dia="${diaNumero}"
           >
-            ${estaConfirmado ? "✓ Lectura confirmada hoy" : "💌 Confirmar que leí el mensaje de hoy"}
+            ${estaConfirmado ? "✓ Lectura confirmada — Avisar por WhatsApp" : "💌 Confirmar que leí y avisar por WhatsApp"}
           </button>
           <div class="read-feedback ${estaConfirmado ? "visible" : ""}" id="readFeedback" role="status">
             ${mensajeTexto}
@@ -939,9 +951,15 @@
         });
         guardarConfirmacionDia(diaNumero, horaFormateada);
         btn.classList.add("confirmed");
-        btn.textContent = "✓ Lectura confirmada hoy";
-        feedback.textContent = `Confirmado: ${CONFIG.nombreDestinataria} marcó el Día ${diaNumero} como leído a las ${horaFormateada}.`;
+        btn.textContent = "✓ Lectura confirmada — Avisar por WhatsApp";
+        feedback.textContent = `Confirmado: ${CONFIG.nombreDestinataria} marcó el Día ${diaNumero} como leído a las ${horaFormateada}. Abriendo WhatsApp...`;
         feedback.classList.add("visible");
+
+        const urlWhatsApp = construirUrlWhatsApp(diaNumero);
+        const ventana = window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+        if (!ventana) {
+          window.location.href = urlWhatsApp;
+        }
       });
     }
 
